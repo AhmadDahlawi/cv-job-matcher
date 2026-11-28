@@ -10,6 +10,7 @@ role and which skills I should work on next.
 
 - **CV ↔ job matching**: score (0–100), verdict, matched and missing skills, strengths, recommendations
 - **PDF upload**: extracts text from a CV in `.pdf`, `.txt` or `.md`
+- **Web interface**: upload a CV, paste a job, and see the score, skills and recommendations in the browser
 - **Cover letter generation** in English or Arabic, with a choice of tone
 - **Provider-agnostic LLM layer**: Google Gemini or Anthropic Claude, switched with one environment variable
 - **Structured output**: the LLM returns JSON validated with Pydantic, plus an automatic repair retry if the JSON is invalid
@@ -21,7 +22,7 @@ role and which skills I should work on next.
 
 ```mermaid
 flowchart LR
-    Client[Client / Swagger UI] -->|REST| API[FastAPI app]
+    Client[Web UI / Swagger UI] -->|REST| API[FastAPI app]
     API --> Parser[PDF / text parser]
     API --> Matcher[Matcher: prompts + JSON validation]
     Matcher --> Factory{LLM provider}
@@ -65,12 +66,15 @@ Run the API:
 uvicorn app.main:app --reload
 ```
 
-Then open **http://127.0.0.1:8000/docs** for the interactive Swagger UI.
+Then open **http://127.0.0.1:8000** for the web interface,
+or **http://127.0.0.1:8000/docs** for the interactive API documentation (Swagger UI).
 
 ## API
 
 | Method | Endpoint | Description |
 |---|---|---|
+| `GET` | `/` | Web interface |
+| `POST` | `/parse-cv` | Extract text from an uploaded CV (PDF/TXT/MD) |
 | `GET` | `/health` | Service status and active provider |
 | `POST` | `/match` | Compare CV text with a job description (JSON body) |
 | `POST` | `/match/upload` | Upload a CV file + job description (multipart form) |
@@ -132,6 +136,7 @@ Tests use a mock provider, so they run offline with no API key. The same checks 
 ```
 app/
   main.py        FastAPI endpoints
+  static/        Web interface (HTML, CSS, JavaScript)
   matcher.py     LLM calls, JSON parsing, validation and repair
   prompts.py     Prompt templates
   schemas.py     Pydantic request/response models
@@ -146,7 +151,6 @@ samples/         Sample CV and job description
 
 ## Roadmap
 
-- Simple web front end (Streamlit)
 - Docker image and cloud deployment
 - Semantic skill matching with embeddings
 - Batch comparison of one CV against several jobs

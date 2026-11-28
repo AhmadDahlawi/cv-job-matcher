@@ -14,6 +14,12 @@ class MatchRequest(BaseModel):
     company: str | None = Field(default=None, max_length=200)
 
 
+class ParsedCV(BaseModel):
+    filename: str
+    cv_text: str
+    characters: int
+
+
 class MatchResult(BaseModel):
     match_score: int = Field(ge=0, le=100)
     verdict: Literal["strong", "moderate", "weak"]

@@ -1,6 +1,9 @@
 """FastAPI application: REST endpoints for matching, cover letters, history and stats."""
 
+from pathlib import Path
+
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi.responses import FileResponse
 
 from app import __version__, analytics, db
 from app.config import get_settings
@@ -13,8 +16,11 @@ from app.schemas import (
     HistoryItem,
     MatchRequest,
     MatchResponse,
+    ParsedCV,
     StatsResponse,
 )
+
+STATIC_DIR = Path(__file__).parent / "static"
 
 app = FastAPI(
     title="CV ↔ Job Matcher",
@@ -61,6 +67,12 @@ def _run_match(
 # ---------- endpoints ----------
 
 
+@app.get("/", include_in_schema=False)
+def home() -> FileResponse:
+    """Serve the web interface."""
+    return FileResponse(STATIC_DIR / "index.html")
+
+
 @app.get("/health", tags=["system"])
 def health() -> dict:
     settings = get_settings()
@@ -73,6 +85,17 @@ def match(
 ) -> MatchResponse:
     """Compare CV text with a job description."""
     return _run_match(provider, db_path, request.cv_text, request.job_text, request.job_title, request.company)
+
+
+@app.post("/parse-cv", response_model=ParsedCV, tags=["matching"])
+async def parse_cv(cv_file: UploadFile = File(..., description="CV as .pdf, .txt or .md")) -> ParsedCV:
+    """Extract plain text from an uploaded CV so it can be reviewed before analysis."""
+    content = await cv_file.read()
+    try:
+        cv_text = extract_text(cv_file.filename or "", content)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return ParsedCV(filename=cv_file.filename or "", cv_text=cv_text, characters=len(cv_text))
 
 
 @app.post("/match/upload", response_model=MatchResponse, tags=["matching"])

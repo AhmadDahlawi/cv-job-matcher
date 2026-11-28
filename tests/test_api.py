@@ -59,6 +59,18 @@ def test_upload_text_cv(client):
     assert response.json()["company"] == "Example Co"
 
 
+def test_home_serves_web_ui(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "CV ↔ Job Matcher" in response.text
+
+
+def test_parse_cv(client):
+    response = client.post("/parse-cv", files={"cv_file": ("cv.txt", CV.encode(), "text/plain")})
+    assert response.status_code == 200
+    assert response.json()["characters"] == len(CV)
+
+
 def test_upload_rejects_unsupported_file(client):
     response = client.post(
         "/match/upload",
