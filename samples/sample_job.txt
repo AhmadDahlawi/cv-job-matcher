@@ -1,0 +1,13 @@
+Junior AI Engineer — Emerging Technologies Program
+
+We are looking for a junior engineer to build AI-powered tools for internal teams.
+
+Requirements
+- Good Python skills: writing complete programs, working with libraries, data and REST APIs
+- Git and GitHub for version control and collaboration
+- Understanding of generative AI: large language models (LLMs), prompt engineering,
+  and using models through APIs
+
+Nice to have
+- Docker and cloud experience (AWS or Azure)
+- Machine learning fundamentals

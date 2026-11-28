@@ -1,0 +1,18 @@
+Sara Al-Example
+Software Engineering Graduate | Riyadh, Saudi Arabia
+
+SUMMARY
+Recent software engineering graduate with hands-on experience building web applications
+and REST APIs. Interested in applied AI and data.
+
+SKILLS
+Python, SQL, Git, GitHub, FastAPI, pandas, JavaScript, React, Agile/Scrum, communication
+
+PROJECTS
+- Course Planner (graduation project): web app that helps departments design study plans.
+  Built the backend REST API and the database schema; worked in a team of four using Git branches
+  and pull requests.
+- Sales Dashboard: cleaned and analysed a 50k-row sales dataset with pandas and built charts.
+
+EDUCATION
+B.Sc. Software Engineering, 2026
