@@ -1,0 +1,17 @@
+[project]
+name = "cv-job-matcher"
+version = "1.0.0"
+description = "LLM-powered REST API that matches a CV against a job description"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]  # FastAPI's Depends()/File() in defaults is idiomatic
